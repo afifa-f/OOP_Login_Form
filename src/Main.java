@@ -1,12 +1,28 @@
 import com.loginform.users.LoginForm;
+import com.loginform.authentication.SimpleAuthenticator;
 
-void main() {
-    LoginForm user = new LoginForm("", "");
-    user.userLogin();
+public class Main {
+    static void main() {
 
-    if (user.authenticate()) {
-        IO.println("Welcome " + user.getEnteredUsername());
-    } else {
-        IO.println("Incorrect details");
+        boolean loggedIn = false;
+        int failedAttempts = 0;
+
+        while (!loggedIn && failedAttempts < 3) {
+            LoginForm user = new LoginForm();
+            user.userLogin();
+            SimpleAuthenticator auth = new SimpleAuthenticator();
+            boolean correctDetails = auth.authenticate(user.getEnteredUsername(), user.getEnteredPassword());
+
+            if (correctDetails){
+                loggedIn = true;
+                IO.println(user.getEnteredUsername() + " has logged in");
+            } else {
+                failedAttempts++;
+                if (failedAttempts < 3) {
+                    int attempts = 3 - failedAttempts;
+                    IO.println("Incorrect username or password! " + attempts + " attempts remaining");
+                }
+            }
+        }
     }
 }

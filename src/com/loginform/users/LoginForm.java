@@ -1,19 +1,17 @@
 package com.loginform.users;
 
-import com.loginform.authentication.interfaces.Authenticator;
-
 import java.util.Scanner;
 
-public class LoginForm implements Authenticator {
+public class LoginForm {
     Scanner reader = new Scanner(System.in);
 
     private String enteredUsername;
     private String enteredPassword;
 
-    public LoginForm(String enteredUsername, String enteredPassword){
-        this.enteredUsername = enteredUsername;
-        this.enteredPassword = enteredPassword;
-    }
+//    public LoginForm(String enteredUsername, String enteredPassword){
+//        this.enteredUsername = enteredUsername;
+//        this.enteredPassword = enteredPassword;
+//    }
 
 public void userLogin(){
         boolean detailsEntered = false;
@@ -42,7 +40,7 @@ public void userLogin(){
             detailsEntered = true;
         }
 
-//        return new LoginForm(enteredUsername, enteredPassword);
+        reader.close();
     }
 
     public String getEnteredUsername() {
@@ -63,15 +61,15 @@ public void userLogin(){
 //        return enteredDetails;
 //    }
 
-    public boolean authenticate() {
-        // hardcoded for testing purposes only, will be removed and refactored later.
-        String userName = "CrazyCray";
-        String password = "HelloWorld!";
-
-        String nameToCheck = getEnteredUsername();
-        String passwordToCheck = getEnteredPassword();
-
-        return nameToCheck.equals(userName) && passwordToCheck.equals(password);
-    }
-
+//    public boolean authenticate(String inputUserName, String inputPassword) {
+//        // hardcoded for testing purposes only, will be removed and refactored later.
+//        String userName = "CrazyCray";
+//        String password = "HelloWorld!";
+//
+//        String nameToCheck = getEnteredUsername();
+//        String passwordToCheck = getEnteredPassword();
+//
+//        return nameToCheck.equals(userName) && passwordToCheck.equals(password);
+//    }
+//
 }
