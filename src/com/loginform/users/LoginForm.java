@@ -8,11 +8,6 @@ public class LoginForm {
     private String enteredUsername;
     private String enteredPassword;
 
-//    public LoginForm(String enteredUsername, String enteredPassword){
-//        this.enteredUsername = enteredUsername;
-//        this.enteredPassword = enteredPassword;
-//    }
-
 public void userLogin(){
         boolean detailsEntered = false;
         String usernameInput;
@@ -39,8 +34,6 @@ public void userLogin(){
 
             detailsEntered = true;
         }
-
-        reader.close();
     }
 
     public String getEnteredUsername() {
@@ -50,26 +43,4 @@ public void userLogin(){
     public String getEnteredPassword() {
         return enteredPassword;
     }
-
-//    public LoginForm retrieveLogin(){
-//        userLogin();
-//        String nameToCheck = getEnteredUsername();
-//        String passwordToCheck = getEnteredPassword();
-//
-//        LoginForm enteredDetails;
-//        enteredDetails = new LoginForm(nameToCheck, passwordToCheck);
-//        return enteredDetails;
-//    }
-
-//    public boolean authenticate(String inputUserName, String inputPassword) {
-//        // hardcoded for testing purposes only, will be removed and refactored later.
-//        String userName = "CrazyCray";
-//        String password = "HelloWorld!";
-//
-//        String nameToCheck = getEnteredUsername();
-//        String passwordToCheck = getEnteredPassword();
-//
-//        return nameToCheck.equals(userName) && passwordToCheck.equals(password);
-//    }
-//
 }
