@@ -1,13 +1,13 @@
-package com.loginform.authentication;
+package com.authentication;
 
-import com.loginform.authentication.interfaces.Authenticator;
-import com.loginform.users.UserDetails;
+import com.authentication.interfaces.Authenticator;
+import com.users.NewUser;
 
 public class SimpleAuthenticator implements Authenticator {
 
     public boolean authenticate(String enteredName, String enteredPassword) {
         // hardcoded user details for easy testing purposes. Will be refactored so that user credentials are saved elsewhere and retrieved to check against entered details.
-        UserDetails actualDetails = new UserDetails("Crazy", "Person");
+        NewUser actualDetails = new NewUser("Crazy", "Person");
 
         return enteredName.equals(actualDetails.getUserName()) &&
                 enteredPassword.equals(actualDetails.getPassword());

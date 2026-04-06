@@ -1,19 +1,19 @@
-package com.loginform.users;
+package com.users;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
-public class UserDetails {
+public class NewUser {
     Scanner reader = new Scanner(System.in);
 
     private String userName;
     private String password;
 
-    public UserDetails (String userName, String password){
+    public NewUser(String userName, String password){
+        this.userName = userName;
+        this.password = password;
     }
 
-    UserDetails createUser (){
+    NewUser createUser (){
         String selectedUsername;
         String selectedPassword;
 
@@ -35,7 +35,7 @@ public class UserDetails {
         } while(selectedPassword.isBlank() || selectedPassword.length() <5);
         password = selectedPassword;
 
-        return new UserDetails(selectedUsername, selectedPassword);
+        return new NewUser(selectedUsername, selectedPassword);
     }
 
     public String getUserName() {
