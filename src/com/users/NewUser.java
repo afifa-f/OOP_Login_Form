@@ -3,7 +3,7 @@ package com.users;
 import java.util.Scanner;
 
 public class NewUser {
-    Scanner reader = new Scanner(System.in);
+    private final Scanner reader = new Scanner(System.in);
 
     private String userName;
     private String password;
@@ -13,7 +13,7 @@ public class NewUser {
         this.password = password;
     }
 
-    NewUser createUser (){
+    public void createUser (){
         String selectedUsername;
         String selectedPassword;
 
@@ -29,19 +29,19 @@ public class NewUser {
         do {
             IO.println("Create your password. ");
             selectedPassword = reader.nextLine();
-            if (selectedUsername.isBlank() || selectedPassword.length() <5){
-                IO.println("Invalid username. Username must be 5 or more characters long");
+            if (selectedPassword.isBlank() || selectedPassword.length() <5){
+                IO.println("Invalid password. Password must be 5 or more characters long");
             }
         } while(selectedPassword.isBlank() || selectedPassword.length() <5);
         password = selectedPassword;
 
-        return new NewUser(selectedUsername, selectedPassword);
+//        return new NewUser(selectedUsername, selectedPassword);
+        // commented out for now, may use code when refactoring for user repository
     }
 
     public String getUserName() {
         return userName;
     }
-
     public String getPassword() {
         return password;
     }

@@ -1,11 +1,11 @@
 package com.login;
 
 import com.authentication.SimpleAuthenticator;
-
+import com.authentication.interfaces.Authenticator;
 import java.util.Scanner;
 
 public class LoginForm {
-    Scanner reader = new Scanner(System.in);
+    private final Scanner loginReader = new Scanner(System.in);
 
     private String enteredUsername;
     private String enteredPassword;
@@ -16,7 +16,7 @@ public void userLogin(){
 
         do {
             IO.println("Enter username:");
-            usernameInput = reader.nextLine();
+            usernameInput = loginReader.nextLine();
             if (usernameInput.isBlank()){
                 IO.println("invalid entry");
             }
@@ -25,30 +25,32 @@ public void userLogin(){
 
         do {
             IO.println("Enter your password");
-            passwordInput = reader.nextLine();
+            passwordInput = loginReader.nextLine();
             if (passwordInput.isBlank()){
                 IO.println("Password cannot be blank");
             }
         } while (passwordInput.isBlank());
         enteredPassword = passwordInput.trim();
+
+        //if statements within loops ensures prompt for input and prevents incrementing failed attempts.
     }
 
-    public String getEnteredUsername() {
+    //getters are private as they will only be used by method within this class
+    private String getEnteredUsername() {
         return enteredUsername;
     }
 
-    public String getEnteredPassword() {
+    private String getEnteredPassword() {
         return enteredPassword;
     }
 
     public void loginLoop(){
         boolean loggedIn = false;
         int failedAttempts = 0;
-        SimpleAuthenticator auth = new SimpleAuthenticator();
+        Authenticator auth = new SimpleAuthenticator();
 
         while (!loggedIn && failedAttempts < 3) {
             userLogin();
-
             boolean correctDetails = auth.authenticate(getEnteredUsername(), getEnteredPassword());
 
             if (correctDetails) {
